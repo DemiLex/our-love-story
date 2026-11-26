@@ -412,7 +412,10 @@ const TRIPS = [
 ];
 TRIPS.forEach(t=>{ let c=0; for(const g in t.groups) c+=t.groups[g].length; t.total=c; });
 
-const MEMORIES = [["m01.jpg","2023-09-02"],["video-2023-05-15.mp4","2023-05-15"],["m02.jpg","2023-09-08"],["m03.jpg","2024-06-02"],["m04.jpg","2024-06-02"],["m05.jpg","2024-06-02"],["m06.jpg","2023-06-28"],["m07.jpg","2023-05-15"],["m08.jpg","2023-06-30"],["m09.jpg","2023-06-30"],["m10.jpg","2023-07-09"],["m11.jpg","2023-09-08"],["m12.jpg","2023-06-03"],["m13.jpg","2023-06-03"],["m14.jpg","2023-06-24"],["m15.jpg","2023-06-26"],["m16.jpg","2023-07-04"]].map(([f,d])=>({src:"memories/"+f,date:d,video:f.endsWith(".mp4")}));
+const MEM_DATES={"m01":"2023-09-02","m02":"2023-09-08","m03":"2024-06-02","m04":"2024-06-02","m05":"2024-06-02","m06":"2023-06-28","m07":"2023-05-15","m08":"2023-06-30","m09":"2023-06-30","m10":"2023-07-09","m11":"2023-09-08","m12":"2023-06-03","m13":"2023-06-03","m14":"2023-06-24","m15":"2023-06-26","m16":"2023-07-04","video-2023-05-15":"2023-05-15"};
+const LOCAL_FILES = (location.protocol==="file:" && !/[?&]drive\b/.test(location.search)) || /[?&]demo\b/.test(location.search);
+// earlier photos now live in the Drive folder "Our Love Story/memories" (never on GitHub); demo mode reads the local copy
+let MEMORIES = LOCAL_FILES ? ["m01.jpg","video-2023-05-15.mp4","m02.jpg","m03.jpg","m04.jpg","m05.jpg","m06.jpg","m07.jpg","m08.jpg","m09.jpg","m10.jpg","m11.jpg","m12.jpg","m13.jpg","m14.jpg","m15.jpg","m16.jpg"].map(f=>({src:"memories/"+f,date:MEM_DATES[f.replace(/\.\w+$/,"")]||"",video:f.endsWith(".mp4")})) : [];
 
 /* ---------------- State & storage ---------------- */
 const state = {};       // tripId -> {done,date,notes,checks,photos}
@@ -634,6 +637,7 @@ async function connectDrive(){
     me=about.user; try{ localStorage.setItem("ols_hint", me.emailAddress); }catch(e){}
     await gfetch(`${API}/files/${CONFIG.folderId}?fields=id&${qs}`);
     mediaFolder=await ensureMediaFolder();
+    loadMemories().catch(()=>{});
   }catch(e){
     if(e.code===404||e.code===403){ authScreen("show", (me?me.emailAddress+" can't open":"This account can't open")+" the Our Love Story folder. Sign in with the account it's shared with, or ask for it to be shared with you."); try{ localStorage.removeItem("ols_tok"); }catch(_){} token=null; }
     else if(e.code==="offline"){ authScreen("hide"); notice("You're offline. Showing what's saved on this device."); return; }
@@ -645,6 +649,14 @@ async function connectDrive(){
   const who=document.getElementById("whoami"); if(who && me) who.textContent="Signed in as "+(me.displayName||me.emailAddress)+" · ";
   // re-sign in before the hour runs out, and save anything that waited
   setInterval(()=>{ if(token && Date.now()>tokenExp){ token=null; authBar(true); } }, 30000);
+}
+async function loadMemories(){
+  const f=await listChildren(`'${CONFIG.folderId}' in parents and name='memories' and mimeType='application/vnd.google-apps.folder' and trashed=false`,"files(id)");
+  if(!f.length) return;
+  const items=await listChildren(`'${f[0].id}' in parents and trashed=false and (mimeType contains 'image/' or mimeType contains 'video/')`,"files(id,name,mimeType,createdTime)");
+  items.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  MEMORIES=items.map(x=>{ const base=x.name.replace(/\.\w+$/,""); return {src:"drive:"+x.id, video:x.mimeType.startsWith("video/"), date:MEM_DATES[base]||(x.createdTime||"").slice(0,10)}; });
+  renderGallery(); render();
 }
 async function signInAgain(){
   try{ await requestToken(""); authBar(false); notice(""); for(const id of [...pendingAuth]){ pendingAuth.delete(id); save(id); } if(db&&db.refresh) db.refresh(true).catch(()=>{}); }
