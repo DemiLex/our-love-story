@@ -260,7 +260,7 @@
     .saving{bottom:calc(150px + env(safe-area-inset-bottom))}
     .sec-head h2{font-size:26px}
   }
-  .angels{position:fixed;inset:0;z-index:14;pointer-events:none;overflow:hidden}
+  .angels{position:absolute;left:0;right:0;top:300px;height:240px;z-index:14;pointer-events:none;overflow:hidden}
   .angel{position:absolute;left:0;top:0;width:88px;pointer-events:auto;cursor:pointer;opacity:.88;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform}
   .angel svg{width:100%;height:auto;display:block;overflow:visible}
   .angel .wing{transform-box:fill-box;animation:flap 2.6s ease-in-out infinite}
@@ -272,7 +272,7 @@
   .angel .note.show{opacity:1}
   .heart{position:absolute;pointer-events:none;color:#e8913e;font-size:18px;animation:rise 1.6s ease-out forwards}
   @keyframes rise{0%{opacity:1;transform:translate(0,0) scale(.8)}100%{opacity:0;transform:translate(var(--dx),-70px) scale(1.2)}}
-  @media (max-width:700px){.angel{width:64px}}
+  @media (max-width:700px){.angels{position:absolute;inset:auto;top:calc(58px + env(safe-area-inset-top));left:0;right:0;height:170px}.angel{width:54px}}
   @media (prefers-reduced-motion:reduce){.angel .wing,.angel .halo{animation:none}}
   .mem-hero{text-align:center;padding:10px 0 6px}
   .mem-cats{display:flex;justify-content:center;gap:clamp(16px,6vw,60px);flex-wrap:wrap}
@@ -296,6 +296,19 @@
   .vid-tile .pl{font-size:34px}
   .m-mem{color:#f4a968;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;margin-right:2px}
   footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center}
+
+/* love note for Haldor */
+.love .panel{max-width:400px;text-align:center;background:linear-gradient(180deg,#fff8ee,#fbeedd);border:1px solid #f0d9bd}
+.love .panel-body{padding:26px 24px 22px}
+.love .leaf{position:relative;width:118px;height:128px;margin:0 auto 4px;animation:leafSway 4s ease-in-out infinite;transform-origin:50% 90%}
+.love .leaf svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(180,80,20,.25))}
+.love .leaf .days{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);color:#fff;font:700 30px/1 var(--serif);text-shadow:0 1px 3px rgba(90,30,0,.45)}
+.love .lcount{font-size:14px;color:#9a6a45;margin:0 0 18px;font-weight:600;letter-spacing:.02em}
+.love .msg{font-family:var(--serif);font-size:22px;line-height:1.4;color:#3a261a;margin:0 0 20px}
+.love .sig{font-size:13px;color:#b07a52;margin:-10px 0 18px}
+.love .btn.primary{background:#e07b2e;border-color:#e07b2e}
+@keyframes leafSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.love .leaf{animation:none}}
 </style>
 </head>
 <body>
@@ -428,7 +441,7 @@
 <!-- halo -->
 <ellipse class="halo" cx="80" cy="18" rx="22" ry="6" fill="none" stroke="#f4c45a" stroke-width="4"/>
 <ellipse class="halo" cx="80" cy="18" rx="22" ry="6" fill="none" stroke="#fff3c4" stroke-width="1.2" opacity=".8"/>
-</svg></div><figcaption><b>Oreo</b><span>until 25 November 2025</span></figcaption></figure>
+</svg></div><figcaption><b>Oreo</b><span>25 November 2025</span></figcaption></figure>
         <figure><div class="mem-portrait"><svg viewBox="0 0 160 190" width="160" height="190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <radialGradient id="mglow_2" cx="50%" cy="52%" r="50%"><stop offset="0" stop-color="#fff3d6" stop-opacity=".6"/><stop offset=".7" stop-color="#fff3d6" stop-opacity=".12"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
@@ -493,7 +506,7 @@
 <!-- halo -->
 <ellipse class="halo" cx="80" cy="18" rx="22" ry="6" fill="none" stroke="#f4c45a" stroke-width="4"/>
 <ellipse class="halo" cx="80" cy="18" rx="22" ry="6" fill="none" stroke="#fff3c4" stroke-width="1.2" opacity=".8"/>
-</svg></div><figcaption><b>Maple</b><span>until 29 November 2025</span></figcaption></figure>
+</svg></div><figcaption><b>Maple</b><span>29 November 2025</span></figcaption></figure>
       </div>
       <h2>Oreo &amp; Maple</h2>
       <p>Forever in our hearts. Every photo and video of them lives here, so we can visit them any time of the year.</p>
@@ -724,6 +737,17 @@
       <div class="row" style="justify-content:center;margin:0"><button class="btn primary" id="remVisit" type="button">Visit their corner</button><button class="btn" id="remClose" type="button">Close</button></div>
     </div>
   </div>
+</div>
+<div class="up love" id="loveNote" role="dialog" aria-modal="true" aria-labelledby="loveMsg">
+  <div class="panel"><div class="panel-body">
+    <div class="leaf"><svg viewBox="-55 -55 110 110" aria-hidden="true"><defs><linearGradient id="loveLeafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6a23c"/><stop offset=".55" stop-color="#e26a1f"/><stop offset="1" stop-color="#b8401a"/></linearGradient></defs>
+<path d="M0,-50 L9,-33 L19,-39 L15,-13 L30,-27 L34,-19 L47,-23 L41,-7 L49,-3 L29,12 L33,22 L9,17 L3,20 L3,47 L-3,47 L-3,20 L-9,17 L-33,22 L-29,12 L-49,-3 L-41,-7 L-47,-23 L-34,-19 L-30,-27 L-15,-13 L-19,-39 L-9,-33 Z" fill="url(#loveLeafG)" stroke="url(#loveLeafG)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M0,40 L0,-40 M0,10 L30,-16 M0,10 L-30,-16 M0,18 L24,14 M0,18 L-24,14" stroke="#ffd9a8" stroke-opacity=".3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="days" id="loveDays"></div></div>
+    <p class="lcount" id="loveCount"></p>
+    <p class="msg" id="loveMsg"></p>
+    <p class="sig">♥ always yours</p>
+    <button class="btn primary" id="loveClose" type="button">Love you too ♥</button>
+  </div></div>
 </div>
 <div class="saving" id="saving">Saving…</div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="close x" id="lbX" aria-label="Close">×</button><button class="nav prev" id="lbP" aria-label="Previous">‹</button><div id="lbBody"></div><button class="nav next" id="lbN" aria-label="Next">›</button></div>
@@ -1667,25 +1691,34 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#tripDlg").clas
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const A=[{el:$("#angelOreo"),name:"Oreo",x:.18,y:.22,vx:13,ph:0},{el:$("#angelMaple"),name:"Maple",x:.7,y:.38,vx:-11,ph:2.2}];
   const lines=["♥ always with us","♥ forever loved","♥ watching over us","♥ in our hearts"];
-  A.forEach(a=>{ a.px=a.x*innerWidth; a.py=a.y*innerHeight; a.baseY=a.py;
+  const layer=$(".angels"), phoneQ=matchMedia("(max-width:700px)");
+  function fitLayer(){ if(phoneQ.matches){ layer.style.top=layer.style.height=""; return; }
+    const hd=$("header.band"), nav=$("header.band .nav-tabs"); if(!hd||!hd.offsetHeight) return;
+    const top=(nav?nav.getBoundingClientRect().bottom:hd.getBoundingClientRect().top)+scrollY+14, bot=hd.getBoundingClientRect().bottom+scrollY-8;
+    layer.style.top=top+"px"; layer.style.height=Math.max(140,bot-top)+"px"; }
+  fitLayer();
+  function bounds(a){ const H=layer.clientHeight||innerHeight, h=a.el.offsetHeight||70;
+    return phoneQ.matches ? {lo:12, hi:Math.max(12,H-h-12), amp:8} : {lo:16, hi:Math.max(16,H-h-16), amp:12}; }
+  A.forEach(a=>{ const b=bounds(a); a.px=a.x*innerWidth; a.baseY=b.lo+(b.hi-b.lo)*(a.name==="Oreo"?.2:.8); a.py=a.baseY;
     a.el.addEventListener("click",()=>{ const n=a.el.querySelector(".note"); if(n.classList.contains("show")){ location.hash="#oreo-maple"; n.classList.remove("show"); return; }
       n.textContent=a.name+" "+lines[Math.floor(Math.random()*lines.length)]+" · tap to visit"; n.classList.add("show"); clearTimeout(a.nt); a.nt=setTimeout(()=>n.classList.remove("show"),2600);
-      const layer=a.el.parentElement, r=a.el.getBoundingClientRect();
+      const layer=a.el.parentElement, lr=layer.getBoundingClientRect(), r0=a.el.getBoundingClientRect(), r={left:r0.left-lr.left,top:r0.top-lr.top,width:r0.width,height:r0.height};
       for(let i=0;i<5;i++){ const h=document.createElement("span"); h.className="heart"; h.textContent="♥"; h.style.left=(r.left+r.width/2-8+(Math.random()*30-15))+"px"; h.style.top=(r.top+r.height*.3)+"px"; h.style.setProperty("--dx",(Math.random()*60-30)+"px"); h.style.animationDelay=(i*.12)+"s"; layer.appendChild(h); setTimeout(()=>h.remove(),2200); } }); });
   function place(a){ a.el.style.transform=`translate(${a.px}px,${a.py}px) scaleX(${a.vx<0?-1:1})`; a.el.querySelector(".note").style.transform=`translateX(-50%) scaleX(${a.vx<0?-1:1})`; }
   let lastA=0;
   function step(now){
     const dt=Math.min(.1,(now-(lastA||now))/1000); lastA=now;
-    const W=innerWidth, H=innerHeight;
-    A.forEach(a=>{ const w=a.el.offsetWidth||70;
-      a.px+=a.vx*dt; a.ph+=.7*dt; a.py=a.baseY+Math.sin(a.ph)*18;
+    const W=innerWidth;
+    A.forEach(a=>{ const w=a.el.offsetWidth||70, b=bounds(a);
+      a.px+=a.vx*dt; a.ph+=.7*dt; a.baseY=Math.min(b.hi,Math.max(b.lo,a.baseY)); a.py=a.baseY+Math.sin(a.ph)*b.amp;
       if(a.px>W-w-6){ a.vx=-Math.abs(a.vx); } if(a.px<6){ a.vx=Math.abs(a.vx); }
-      if(Math.random()<.09*dt){ a.baseY=Math.min(H*.6,Math.max(H*.1,a.baseY+(Math.random()*120-60))); }
+      if(Math.random()<.09*dt){ a.baseY=Math.min(b.hi,Math.max(b.lo,a.baseY+(Math.random()*120-60))); }
       place(a); });
     if(!document.hidden) requestAnimationFrame(step); else lastA=0;
   }
   A.forEach(place);
-  addEventListener("resize",()=>A.forEach(a=>{ a.px=Math.min(a.px,innerWidth-80); a.baseY=Math.min(a.baseY,innerHeight*.6); }));
+  addEventListener("load",fitLayer); addEventListener("hashchange",()=>setTimeout(fitLayer,50));
+  addEventListener("resize",()=>{ fitLayer(); }); addEventListener("resize",()=>A.forEach(a=>{ const b=bounds(a); a.px=Math.min(a.px,innerWidth-80); a.baseY=Math.min(b.hi,Math.max(b.lo,a.baseY)); place(a); }));
   if(!reduce){ requestAnimationFrame(step); document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ lastA=0; requestAnimationFrame(step); } }); }
 })();
 
@@ -1825,6 +1858,32 @@ const Memorial = (()=>{
   $("#remClose").onclick=done; $("#remVisit").onclick=()=>{ done(); if(openId) closeTrip(); location.hash="#oreo-maple"; };
   dlg.onclick=e=>{ if(e.target===dlg) done(); };
   setTimeout(()=>dlg.classList.add("show"), 900);
+})();
+
+/* little love note for Haldor, one per app open, in order, then starts again */
+(function loveNote(){
+  const MSGS=["Good to see you, bebe. You are my favourite person in the whole world.", "Haldor, every day with you is my favourite day.", "My love, thank you for choosing me, every single day.", "BroBebe, you make even Mondays feel cosy.", "Bebe, I still get butterflies when I see your name on my phone.", "Haldor, you are my home, wherever we are.", "My love, my coffee tastes better when you are next to me.", "BroBebe, Muffin and Miso say hi. I say I love you.", "Bebe, you are the best thing that ever happened to me.", "Haldor, I fall for you a little more every day.", "My love, thank you for every little thing you do for us.", "BroBebe, you are my favourite adventure.", "Bebe, I would choose you again in every lifetime.", "Haldor, your hugs are my favourite place to be.", "My love, I am so proud of you. Always.", "BroBebe, life is just more fun with you.", "Bebe, you make my heart feel calm and happy at the same time.", "Haldor, I love the way you laugh. Please never stop.", "My love, no matter how far, my heart is always with you.", "BroBebe, you are my person. Forever.", "Bebe, every road trip is better with you in the passenger seat. Or driving. Just with you.", "Haldor, I love you more than tea, coffee and cake. And that is a lot.", "My love, thank you for making me feel safe.", "BroBebe, you are my best friend and my love, all in one.", "Bebe, I smile every time I think of you. So I smile a lot.", "Haldor, you make ordinary days feel special.", "My love, I can't wait to make a hundred more memories with you.", "BroBebe, you are my sunshine on grey Serbian winter days.", "Bebe, you are worth every mile and every wait.", "Haldor, I love you just the way you are.", "My love, you have the kindest heart I know.", "BroBebe, I hope today is gentle with you. If not, I'm here.", "Bebe, you are my favourite hello and my hardest goodbye.", "Haldor, I love our little life together.", "My love, thank you for being patient with me.", "BroBebe, you make me want to be a better person.", "Bebe, you + me + a warm drink + a long walk = perfect day.", "Haldor, I'm so lucky that I get to call you mine.", "My love, you are my calm in every storm.", "BroBebe, the cats agree: you are the best.", "Bebe, I love you more today than yesterday, and less than tomorrow.", "Haldor, my heart chose you, and it was right.", "My love, every photo in this album is my favourite because you are in it.", "BroBebe, you are my favourite notification.", "Bebe, thinking of you right now. And now. And now too.", "Haldor, you make me laugh like nobody else can.", "My love, thank you for every hug, every kiss and every silly joke.", "BroBebe, let's grow old and cosy together.", "Bebe, I believe in you, always.", "Haldor, with you, I'm never really cold, even in December.", "My love, you are my dream come true.", "BroBebe, you are my safe place.", "Bebe, I love our quiet moments just as much as our big adventures.", "Haldor, there is nobody I would rather explore the world with.", "My love, you are my favourite chapter of our love story.", "BroBebe, I love you to the moon and back. Twice.", "Bebe, you deserve all the good things in the world.", "Haldor, you make every place feel like home.", "My love, I love you even when you steal the blanket.", "BroBebe, you are the reason I believe in love.", "Bebe, I hope you know how loved you are.", "Haldor, I am so happy you are mine.", "My love, every day with you is a gift.", "BroBebe, you're my favourite person to do nothing with.", "Bebe, our story is my favourite story.", "Haldor, I love your heart, your mind and your terrible jokes.", "My love, take a deep breath. You are doing amazing.", "BroBebe, I miss you even when you're in the next room.", "Bebe, you make me feel at home in my own heart.", "Haldor, thank you for loving me the way you do.", "My love, you are my yes, my always and my forever.", "BroBebe, Oreo and Maple are watching over us, and they approve of you.", "Bebe, you light up every room. Especially mine.", "Haldor, falling in love with you was the easiest thing I ever did.", "My love, I want all my mornings to start with you.", "BroBebe, you + me = my favourite team.", "Bebe, you are stronger than you think, and so loved.", "Haldor, I hope today brings you something sweet. Like me.", "My love, with you, the little things are the big things.", "BroBebe, thank you for making me laugh until I cry.", "Bebe, I love building our life together, one day at a time.", "Haldor, you are my favourite view on every trip.", "My love, my heart does a little dance when you walk in.", "BroBebe, you are my comfort and my excitement.", "Bebe, I'll always save you the last bite. Mostly.", "Haldor, you are everything I hoped for and more.", "My love, distance means nothing when someone means everything.", "BroBebe, I'm so grateful for you. Today and every day.", "Bebe, you make my world softer and brighter.", "Haldor, I love you in every season, but especially in autumn.", "My love, let's keep collecting memories, one trip at a time.", "BroBebe, you are my favourite hello every morning.", "Bebe, thank you for holding my hand through everything.", "Haldor, I am yours, completely.", "My love, you are the best part of every day.", "BroBebe, I hope you feel my hug from wherever I am.", "Bebe, you are my once in a lifetime.", "Haldor, my heart is so full because of you.", "My love, thank you for being you. I love you so much.", "BroBebe, back to the beginning? I'd fall in love with you all over again."];
+  const dlg=$("#loveNote");
+  function fill(){
+    const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    let next=new Date(now.getFullYear(),4,9); if(next<today) next=new Date(now.getFullYear()+1,4,9);
+    const days=Math.round((next-today)/864e5);
+    $("#loveDays").textContent = days===0 ? "♥" : days;
+    $("#loveCount").textContent = days===0 ? "Happy anniversary! Today is our day ♥" : (days===1?"1 day":days+" days")+" until our anniversary · 9 May";
+    let i=0; try{ i=parseInt(localStorage.getItem("ols_love_i")||"0",10)||0; }catch(e){}
+    $("#loveMsg").textContent = MSGS[i % MSGS.length];
+    try{ localStorage.setItem("ols_love_i", String((i+1) % MSGS.length)); }catch(e){}
+  }
+  const close=()=>dlg.classList.remove("show");
+  $("#loveClose").onclick=close; dlg.onclick=e=>{ if(e.target===dlg) close(); };
+  addEventListener("keydown",e=>{ if(e.key==="Escape" && dlg.classList.contains("show")) close(); });
+  let tries=0;
+  setTimeout(function wait(){
+    const auth=$("#authScreen"), rem=$("#remember");
+    if(rem && rem.classList.contains("show")) return;            // remembrance day message comes first
+    if(auth && !auth.hidden){ if(++tries<1200) setTimeout(wait,500); return; } // wait until signed in
+    fill(); dlg.classList.add("show");
+  },1300);
 })();
 
 route();
